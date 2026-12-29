@@ -2,6 +2,12 @@
 <html lang="ko"><head><meta charset="utf-8">
 <title>아래를 보지 마</title>
 <meta name="claude:search" content="한국어 1인용 공포 선택지 게임. 바닥에 빨간 구슬이 깔리고 아무도 아래를 보지 않는 디스토피아 도시에서 이야기를 읽고 선택해 18개의 엔딩을 모은다. 안개 낀 어두운 3D 배경과 검은 형체가 나오며, 주인공 이름을 적고 시작하며, 휴대폰으로 메신저 답장과 인터넷 검색을 하고, 화면을 끌어 시선을 움직일 수 있다. 비주얼 노벨, 인터랙티브 픽션, 멀티 엔딩 호러 게임.">
+<meta name="description" content="이유는 아무도 모른다. 다들 그냥 그러라고 했다. 브라우저에서 바로 하는 공포 선택지 게임.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="아래를 보지 마"><meta property="og:description" content="이유는 아무도 모른다. 다들 그냥 그러라고 했다. 브라우저에서 바로 하는 공포 선택지 게임.">
+<meta property="og:url" content="https://deshuuuu.github.io/dont-look-down/"><meta property="og:image" content="https://deshuuuu.github.io/dont-look-down/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500&display=swap">
 <style>
@@ -26,7 +32,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;min-height:
 #edge{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 160px 30px #c40d05}
 </style>
 <div id="edge"></div>
-<div id="scan"><svg viewBox="0 0 200 200" fill="none" stroke="#ff2a1f"><circle cx="100" cy="100" r="92" stroke-opacity=".25" stroke-width="2"/><circle id="arc" cx="100" cy="100" r="92" stroke-width="4" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="66" stroke-width="30" stroke-opacity=".35" stroke-dasharray="1.5 5"/><circle cx="100" cy="100" r="34" stroke-width="2"/></svg><p>홍채를 읽는 중</p></div>
+<div id="scan"><svg viewBox="0 0 200 200" fill="none" stroke="#ff2a1f"><circle cx="100" cy="100" r="92" stroke-opacity=".25" stroke-width="2"/><circle id="arc" cx="100" cy="100" r="92" stroke-width="4" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 100 100)"/><circle cx="100" cy="100" r="66" stroke-width="30" stroke-opacity=".35" stroke-dasharray="1.5 5"/><circle cx="100" cy="100" r="34" stroke-width="2"/></svg><p></p></div>
 
 <style>
 #bar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:4px 18px;padding:8px max(16px,3vw);font-size:14px;z-index:5}
@@ -703,7 +709,7 @@ function frame(now){requestAnimationFrame(frame);const d=Math.min(.05,(now-last)
   // 아래를 보면 홍채가 읽힌다
   const nd=S&&N[S.n],risk=view=='play'&&nd&&nd.x&&W.beads&&key==val(nd.s,S.f)&&$('phone').hidden&&pitch<-.36;
   scan=Math.max(0,Math.min(1,scan+(risk?d/2.8:-d*1.4)));
-  $('scan').style.opacity=Math.min(1,scan*5);$('edge').style.opacity=scan*.85;$('arc').setAttribute('stroke-dasharray',scan*100+' 100');
+  $('scan').style.opacity=Math.min(1,scan*5);if(scan>0&&!$('scan').lastChild.textContent)$('scan').lastChild.textContent='홍채를 읽는 중';$('edge').style.opacity=scan*.85;$('arc').setAttribute('stroke-dasharray',scan*100+' 100');
   if(scanG)scanG.gain.value=scan>.02?(Math.sin(t*(9+scan*26))>0?.03+.05*scan:0):0;
   if(scan>0&&t-hb>1-.6*scan){hb=t;tone(62,.7,.2,38)}
   if(scan>=1){scan=0;held=0;drag=null;pick('아래를 봤다','look',{gaze:1})}
