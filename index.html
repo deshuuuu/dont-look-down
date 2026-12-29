@@ -331,7 +331,9 @@ function jamo(c){const n=c.charCodeAt(0)-0xAC00;let q;if(n>=0&&n<11172)q=CHO[n/5
 /* 종이: 글을 직접 줄바꿈해 두고 한 글자씩 찍는다. TW는 아래쪽의 3D 타자기 */
 let blocks=[],cur=null,doneNow=null,TW=null,turn=0;
 const FONT=big=>big?`700 ${TW.big}px "Gowun Batang","Nanum Myeongjo",serif`:`400 ${TW.fs}px "Gowun Batang","Nanum Myeongjo",serif`;
-function setLines(b){if(!TW)return;const g=TW.g;g.font=FONT(b.big);const W=TW.cw-TW.pad*2;let x=0,l=0,i=0;
+// 빨간 글씨: 일곱 줄 가운데 가장 긴 줄도 한 줄에 들어가는 크기로 맞춘다
+function fitBig(){const g=TW.g;g.font='700 100px "Gowun Batang","Nanum Myeongjo",serif';const w=Math.max(...N.intro.t.map(t=>g.measureText(t).width));TW.big=Math.min(21,Math.floor((TW.cw-TW.pad*2)/w*980)/10)}
+function setLines(b){if(!TW)return;const g=TW.g;if(b.big)fitBig();g.font=FONT(b.big);const W=TW.cw-TW.pad*2;let x=0,l=0,i=0;
   for(const w of b.t.split(/(\s)/)){if(!w)continue;if(w=='\n'){b.gl[i].x=x;b.gl[i++].l=l;l++;x=0;continue}const ww=g.measureText(w).width;if(w!=' '&&x&&x+ww>W){l++;x=0}
     for(const c of w){const cw=g.measureText(c).width;if(c!=' '&&x+cw>W+2){l++;x=0}Object.assign(b.gl[i],{x,w:cw,l});i++;x+=cw}}
   b.n=l+1;b.lh=Math.round((b.big?TW.big*1.4:TW.fs*1.56))}
